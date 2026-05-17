@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>社恐练习室</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="startScreen" class="start-screen">
+        <div class="start-copy">
+          <p class="eyebrow">Virtual Practice Room</p>
+          <h1>社恐练习室</h1>
+          <p>选择一种练习方式，进入一个轻量社交小场景。</p>
+        </div>
+        <div class="mode-grid">
+          <button id="fixedModeBtn" class="mode-card" type="button">
+            <span>固定问题</span>
+            <strong>选择题练习</strong>
+            <em>从预设社交场景里选择表达方式，立即获得反馈。</em>
+          </button>
+          <button id="aiModeBtn" class="mode-card accent" type="button">
+            <span>AI 生成问题</span>
+            <strong>自由作答评分</strong>
+            <em>AI 生成新场景，你输入回复，再获得分数和参考表达。</em>
+          </button>
+        </div>
+      </section>
+
+      <section id="practiceShell" class="studio hidden">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Virtual Practice Room</p>
+            <h1 id="modeTitle">社恐练习室</h1>
+          </div>
+          <div class="top-actions">
+            <button id="homeBtn" class="text-button" type="button">开始页</button>
+            <button id="resetBtn" class="icon-button" type="button" aria-label="重新开始" title="重新开始">↻</button>
+          </div>
+        </div>
+
+        <div class="meter-grid" aria-label="练习状态">
+          <div class="meter-card">
+            <span>社交压力</span>
+            <strong id="stressValue">60</strong>
+            <div class="bar"><i id="stressBar"></i></div>
+          </div>
+          <div class="meter-card">
+            <span>内耗</span>
+            <strong id="overthinkValue">65</strong>
+            <div class="bar"><i id="overthinkBar"></i></div>
+          </div>
+          <div class="meter-card">
+            <span>勇气值</span>
+            <strong id="courageValue">35</strong>
+            <div class="bar"><i id="courageBar"></i></div>
+          </div>
+        </div>
+
+        <section id="fixedSection">
+          <nav id="sceneList" class="scene-list" aria-label="场景选择"></nav>
+          <section class="scene-stage" aria-live="polite">
+            <div class="room-visual">
+              <div class="window"></div>
+              <div class="avatar"><span></span></div>
+              <div class="chat-bubble" id="promptText"></div>
+            </div>
+            <div class="dialog-panel">
+              <p id="sceneTag" class="scene-tag"></p>
+              <h2 id="sceneTitle"></h2>
+              <p id="sceneDescription"></p>
+              <div id="options" class="options"></div>
+            </div>
+          </section>
+        </section>
+
+        <section id="aiSection" class="ai-panel hidden">
+          <div class="ai-toolbar">
+            <div>
+              <p class="eyebrow">AI Free Practice</p>
+              <h2>AI 自由作答</h2>
+            </div>
+            <span id="aiStatus" class="status-pill">检测中</span>
+          </div>
+          <div class="ai-controls">
+            <label for="topicSelect">练习主题</label>
+            <select id="topicSelect">
+              <option>拒绝别人</option>
+              <option>问老师问题</option>
+              <option>群里开口</option>
+              <option>打招呼</option>
+              <option>表达不同意见</option>
+            </select>
+            <button id="generateBtn" class="primary-button" type="button">生成问题</button>
+          </div>
+          <div class="ai-question" id="aiQuestion">
+            <strong>等待生成</strong>
+            <p>选择一个主题，让 AI 给你一个新的社交小场景。</p>
+          </div>
+          <textarea id="answerInput" rows="4" placeholder="在这里写下你会怎么回复..."></textarea>
+          <div class="answer-actions">
+            <button id="scoreBtn" class="primary-button" type="button" disabled>提交评分</button>
+            <span id="scoreHint">生成题目后即可作答</span>
+          </div>
+        </section>
+      </section>
+
+      <aside id="reportPanel" class="report-panel hidden">
+        <div class="report-head">
+          <p class="eyebrow">Practice Report</p>
+          <h2>社恐练习报告</h2>
+        </div>
+        <dl class="report-list">
+          <div>
+            <dt>今日练习</dt>
+            <dd id="reportPractice">还没开始</dd>
+          </div>
+          <div>
+            <dt>表达等级</dt>
+            <dd id="reportLevel">待生成</dd>
+          </div>
+          <div>
+            <dt>获得技能</dt>
+            <dd id="reportSkill">选择一个场景开始</dd>
+          </div>
+          <div>
+            <dt>AI 评分</dt>
+            <dd id="reportScore">暂无</dd>
+          </div>
+        </dl>
+        <div id="feedbackBox" class="feedback-box">
+          <strong>小提示</strong>
+          <p>这里不是考试。你只是在练习把想法说得更清楚一点。</p>
+        </div>
+        <div class="history">
+          <h3>练习记录</h3>
+          <ol id="historyList"></ol>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
